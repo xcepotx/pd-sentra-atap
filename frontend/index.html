@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PD Sentra Atap - Katalog Genteng Profesional</title>
+  <meta name="description" content="PD Sentra Atap menyediakan berbagai merk genteng, aksesoris atap, dan konsultasi kebutuhan genteng untuk rumah, proyek, dan bangunan komersial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=final-lead-modal-1780985264" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav-wrap">
+      <a href="#home" class="brand-mark" aria-label="PD Sentra Atap">
+        <span class="brand-icon">SA</span>
+        <span>
+          <strong>PD Sentra Atap</strong>
+          <small>Pusat Katalog Genteng</small>
+        </span>
+      </a>
+      <nav class="desktop-nav">
+        <a href="#catalog">Katalog</a>
+        <a href="#calculator">Kalkulator</a>
+        <a href="#quotation">Penawaran</a>
+        <a href="#inspiration">Inspirasi</a>
+        <a href="#brands">Merk</a>
+        <a href="#guide">Panduan</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+      <a class="btn btn-dark" id="navWhatsapp" href="#contact">Konsultasi WA</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero full-bleed">
+      <div class="hero-bg"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Katalog Genteng Full-Width</p>
+          <h1>Solusi genteng lengkap untuk rumah, renovasi, dan proyek bangunan.</h1>
+          <p class="lead">PD Sentra Atap membantu pelanggan membandingkan merk, model, warna, ukuran, dan kebutuhan genteng sebelum datang ke toko atau konsultasi via WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">Lihat Katalog Genteng</a>
+            <a class="btn btn-soft" id="heroWhatsapp" href="#contact">Tanya Ketersediaan</a>
+          </div>
+          <div class="trust-row">
+            <div><strong>Multi Merk</strong><span>Beton, keramik, metal, tanah liat</span></div>
+            <div><strong>Proyek & Retail</strong><span>Rumah, ruko, gudang, renovasi</span></div>
+            <div><strong>Konsultasi</strong><span>Bantu hitung kebutuhan</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="roof-card-main">
+            <span class="badge">Rekomendasi Toko</span>
+            <h3>Bandingkan genteng berdasarkan merk, tipe, warna, dan estimasi kebutuhan.</h3>
+            <p>Pilih model genteng yang cocok untuk gaya rumah dan kebutuhan daya tahan.</p>
+          </div>
+          <div class="mini-stats">
+            <div><strong id="statBrands">0</strong><span>Merk</span></div>
+            <div><strong id="statProducts">0</strong><span>Jenis Produk</span></div>
+            <div><strong>WA</strong><span>Fast Response</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="brands">
+      <div class="shell section-head">
+        <p class="eyebrow">Pilihan Merk</p>
+        <h2>Berbagai merk genteng dalam satu katalog.</h2>
+        <p>Admin dapat menambah merk dan jenis genteng dari menu admin. Tampilan publik otomatis mengikuti data produk yang aktif.</p>
+      </div>
+      <div class="shell brand-strip" id="brandStrip"></div>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="shell catalog-head">
+        <div>
+          <p class="eyebrow">Katalog Produk</p>
+          <h2>Temukan genteng yang cocok untuk bangunan Anda.</h2>
+        </div>
+        <div class="catalog-tools">
+          <input id="searchInput" type="search" placeholder="Cari merk, tipe, warna..." />
+          <select id="brandFilter"><option value="all">Semua Merk</option></select>
+          <select id="categoryFilter"><option value="all">Semua Kategori</option></select>
+          <select id="materialFilter"><option value="all">Semua Material</option></select>
+          <select id="colorFilter"><option value="all">Semua Warna</option></select>
+          <select id="calcDataFilter">
+            <option value="all">Semua Data</option>
+            <option value="ready">Bisa Dihitung</option>
+            <option value="consult">Perlu Konsultasi</option>
+          </select>
+        </div>
+      </div>
+      <div class="shell catalog-benefit-row">
+        <div><strong>Bandingkan pilihan</strong><span>Lihat merk, material, warna, ukuran, dan kebutuhan per m².</span></div>
+        <div><strong>Hitung kebutuhan</strong><span>Pilih produk yang punya data kalkulator untuk membuat estimasi awal.</span></div>
+        <div><strong>Konsultasi cepat</strong><span>Kirim detail produk ke WhatsApp admin dengan format pesan yang sudah rapi.</span></div>
+      </div>
+      <div class="shell catalog-strip-head">
+        <div>
+          <strong>Pilihan genteng tersedia</strong>
+          <span>Geser ke kanan untuk melihat lebih banyak produk.</span>
+        </div>
+      </div>
+      <div class="shell product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="section calculator-section calculator-tabs-section" id="calculator">
+      <div class="shell calculator-tabs-layout">
+        <div class="calculator-copy">
+          <p class="eyebrow">Kalkulator Genteng</p>
+          <h2>Hitung kebutuhan genteng sesuai data yang Anda punya.</h2>
+          <p class="muted">Gunakan mode Basic untuk estimasi cepat. Gunakan mode Advanced jika Anda sudah mengetahui ukuran bangunan, model atap, dan ingin perhitungan yang lebih detail sebelum konsultasi.</p>
+
+          <div class="calc-note">
+            <strong>Catatan:</strong> hasil kalkulator adalah estimasi awal. Untuk penawaran final, admin tetap perlu mengecek model atap, kemiringan, nok, jurai, aksesoris, stok, dan pengiriman.
+          </div>
+
+          <div class="calc-mode-explain">
+            <article>
+              <strong>Basic</strong>
+              <span>Cocok untuk customer umum yang hanya ingin tahu gambaran awal jumlah genteng.</span>
+            </article>
+            <article>
+              <strong>Advanced</strong>
+              <span>Cocok untuk customer proyek/renovasi yang punya data ukuran dan model atap.</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="calculator-card calculator-tabs-card">
+          <div class="calc-tabs-header">
+            <div>
+              <p class="eyebrow">Estimasi Kebutuhan</p>
+              <h3>Pilih mode hitung</h3>
+            </div>
+          </div>
+
+          <div class="calc-main-tabs" role="tablist" aria-label="Mode kalkulator">
+            <button type="button" class="active" data-main-calc-tab="basic">Basic</button>
+            <button type="button" data-main-calc-tab="advanced">Advanced</button>
+          </div>
+
+          <label>Jenis Genteng
+            <select id="calcProduct"></select>
+          </label>
+
+          <div class="calc-tab-panel" id="calcBasicPanel">
+            <div class="calc-panel-note">
+              <strong>Hitung cepat</strong>
+              <span>Masukkan luas atap atau luas bangunan untuk mendapatkan estimasi awal.</span>
+            </div>
+
+            <div class="calc-form-grid">
+              <label>Luas Atap / Bangunan (m²)
+                <input id="calcBasicArea" type="number" min="1" step="0.1" value="100" placeholder="Contoh: 100" />
+              </label>
+              <label>Cadangan Waste (%)
+                <input id="calcBasicWaste" type="number" min="0" max="50" step="1" value="10" />
+              </label>
+            </div>
+          </div>
+
+          <div class="calc-tab-panel" id="calcAdvancedPanel" hidden>
+            <div class="calc-panel-note">
+              <strong>Hitung lebih detail</strong>
+              <span>Gunakan ukuran bangunan, model atap, dan faktor kemiringan untuk estimasi yang lebih mendekati kebutuhan proyek.</span>
+            </div>
+
+            <div class="calc-advanced-method" role="tablist" aria-label="Metode advanced">
+              <button type="button" class="active" data-adv-calc-method="area">Luas atap langsung</button>
+              <button type="button" data-adv-calc-method="dimension">Panjang x lebar</button>
+            </div>
+
+            <div class="calc-panel" id="calcAdvAreaPanel">
+              <label>Luas Atap Efektif (m²)
+                <input id="calcAdvArea" type="number" min="1" step="0.1" value="100" placeholder="Contoh: 100" />
+              </label>
+            </div>
+
+            <div class="calc-panel" id="calcAdvDimensionPanel" hidden>
+              <div class="calc-form-grid">
+                <label>Panjang Bangunan (m)
+                  <input id="calcAdvLength" type="number" min="1" step="0.1" value="10" />
+                </label>
+                <label>Lebar Bangunan (m)
+                  <input id="calcAdvWidth" type="number" min="1" step="0.1" value="8" />
+                </label>
+              </div>
+            </div>
+
+            <div class="calc-form-grid">
+              <label>Model Atap
+                <select id="calcAdvRoofModel">
+                  <option value="pelana">Atap Pelana</option>
+                  <option value="limasan">Atap Limasan</option>
+                  <option value="miring">Atap Miring Sederhana</option>
+                  <option value="custom">Custom / Kombinasi</option>
+                </select>
+              </label>
+              <label>Faktor Kemiringan
+                <select id="calcAdvSlopeFactor">
+                  <option value="1.05">Landai ± 5%</option>
+                  <option value="1.10" selected>Normal ± 10%</option>
+                  <option value="1.20">Curam ± 20%</option>
+                  <option value="1.30">Sangat Curam ± 30%</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="calc-form-grid">
+              <label>Cadangan Waste (%)
+                <input id="calcAdvWaste" type="number" min="0" max="50" step="1" value="10" />
+              </label>
+              <label>Estimasi Panjang Nok (m)
+                <input id="calcAdvRidgeLength" type="number" min="0" step="0.1" placeholder="Opsional" />
+              </label>
+            </div>
+          </div>
+
+          <div class="calc-result calc-tabs-result" id="calcResult">
+            <span>Pilih produk dan masukkan data atap untuk mulai menghitung.</span>
+          </div>
+
+          <div class="calc-actions">
+            <button class="btn btn-dark" id="calcButton" type="button">Hitung Kebutuhan</button>
+            <a class="btn btn-primary" id="calcWhatsapp" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quotation-section" id="quotation">
+      <div class="shell quotation-layout">
+        <div class="quotation-copy">
+          <p class="eyebrow">Minta Penawaran</p>
+          <h2>Dapatkan estimasi harga dan kebutuhan genteng langsung dari admin.</h2>
+          <p class="muted">Isi data kebutuhan Anda, pilih produk genteng, masukkan lokasi proyek, lalu kirim ke WhatsApp admin. Tim PD Sentra Atap akan membantu mengecek stok, harga terbaru, pengiriman, dan aksesoris yang dibutuhkan.</p>
+
+          <div class="quotation-steps">
+            <div><strong>01</strong><span>Isi kebutuhan proyek</span></div>
+            <div><strong>02</strong><span>Kirim ke WhatsApp admin</span></div>
+            <div><strong>03</strong><span>Admin cek stok & harga</span></div>
+          </div>
+        </div>
+
+        <form class="quotation-card" id="quotationForm">
+          <div class="quote-card-head">
+            <div>
+              <p class="eyebrow">Request Quotation</p>
+              <h3>Form permintaan penawaran</h3>
+            </div>
+          </div>
+
+          <div class="quote-form-grid">
+            <label>Nama
+              <input name="customerName" id="quoteName" required placeholder="Contoh: Bapak/Ibu Andi" />
+            </label>
+            <label>No. WhatsApp
+              <input name="customerWhatsapp" id="quoteWhatsapp" required placeholder="Contoh: 0812xxxx" />
+            </label>
+          </div>
+
+          <label>Lokasi Proyek
+            <input name="projectLocation" id="quoteLocation" placeholder="Contoh: Jatinegara, Jakarta Timur" />
+          </label>
+
+          <div class="quote-form-grid">
+            <label>Produk Genteng
+              <select name="productId" id="quoteProduct"></select>
+            </label>
+            <label>Estimasi Luas Atap / Bangunan
+              <input name="area" id="quoteArea" type="number" min="1" step="0.1" placeholder="Contoh: 100 m²" />
+            </label>
+          </div>
+
+          <div class="quote-form-grid">
+            <label>Kebutuhan
+              <select name="needType" id="quoteNeedType">
+                <option value="Bangun baru">Bangun baru</option>
+                <option value="Renovasi atap">Renovasi atap</option>
+                <option value="Tambah stok proyek">Tambah stok proyek</option>
+                <option value="Konsultasi pilihan genteng">Konsultasi pilihan genteng</option>
+              </select>
+            </label>
+            <label>Target Pembelian
+              <select name="urgency" id="quoteUrgency">
+                <option value="Masih survei">Masih survei</option>
+                <option value="Butuh minggu ini">Butuh minggu ini</option>
+                <option value="Butuh bulan ini">Butuh bulan ini</option>
+                <option value="Siap beli jika cocok">Siap beli jika cocok</option>
+              </select>
+            </label>
+          </div>
+
+          <label>Catatan Tambahan
+            <textarea name="notes" id="quoteNotes" rows="4" placeholder="Contoh: ingin warna hitam/charcoal, butuh nok, lokasi pengiriman, atau ingin dibantu hitungkan kebutuhan."></textarea>
+          </label>
+
+          <label>Lampiran Foto / Denah
+            <input name="attachment" id="quoteAttachment" type="file" accept="image/*,.pdf" />
+            <small>Prototype static hanya menyimpan nama file. Upload asli dibuat di versi backend.</small>
+          </label>
+
+          <div class="quote-actions">
+            <button class="btn btn-dark" type="submit">Simpan Lead Demo</button>
+            <a class="btn btn-primary" id="quoteWhatsappLink" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+          </div>
+
+          <p class="quote-feedback" id="quoteFeedback" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section split-section" id="guide">
+      <div class="shell split-grid">
+        <div>
+          <p class="eyebrow">Panduan Pembelian</p>
+          <h2>Rencanakan kebutuhan genteng lebih mudah dari awal.</h2>
+          <p class="muted">Melalui katalog ini, Anda bisa membandingkan merk, jenis, warna, ukuran, dan estimasi kebutuhan genteng sebelum datang ke toko atau menghubungi admin. Website ini membantu Anda membuat gambaran awal agar proses memilih genteng lebih cepat, jelas, dan tidak asal tebak.</p>
+        </div>
+        <div class="guide-list">
+          <article><span>01</span><div><h3>Pilih jenis genteng</h3><p>Bandingkan pilihan genteng beton, keramik, tanah liat, metal, dan aksesoris atap sesuai kebutuhan bangunan Anda.</p></div></article>
+          <article><span>02</span><div><h3>Hitung estimasi kebutuhan</h3><p>Gunakan kalkulator genteng untuk memperkirakan jumlah genteng berdasarkan luas atap dan kebutuhan per meter persegi.</p></div></article>
+          <article><span>03</span><div><h3>Konsultasi & lanjutkan penawaran</h3><p>Kirim hasil estimasi ke WhatsApp admin untuk cek stok, harga terbaru, pengiriman, dan rekomendasi tambahan seperti nok atau aksesoris.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+        <section class="section inspiration-section" id="inspiration">
+      <div class="shell section-head inspiration-head">
+        <div>
+          <p class="eyebrow">Inspirasi & Kepercayaan</p>
+          <h2>Lihat referensi genteng sebelum menentukan pilihan.</h2>
+        </div>
+        <p class="muted">Gunakan galeri inspirasi, testimoni, dan FAQ ini sebagai panduan awal sebelum berkonsultasi dengan admin PD Sentra Atap.</p>
+      </div>
+
+      <div class="shell inspiration-grid">
+        <article class="inspiration-card large">
+          <div class="inspiration-image" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div>
+            <span>Rumah Modern</span>
+            <h3>Genteng flat untuk tampilan minimalis dan rapi.</h3>
+            <p>Cocok untuk rumah modern yang mengutamakan garis atap bersih, warna netral, dan tampilan premium.</p>
+          </div>
+        </article>
+
+        <article class="inspiration-card">
+          <div class="inspiration-image" style="background-image:url('https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=900&q=80')"></div>
+          <div>
+            <span>Rumah Tropis</span>
+            <h3>Material natural untuk karakter rumah hangat.</h3>
+            <p>Genteng tanah liat atau warna natural cocok untuk rumah tropis dan hunian klasik.</p>
+          </div>
+        </article>
+
+        <article class="inspiration-card">
+          <div class="inspiration-image" style="background-image:url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=80')"></div>
+          <div>
+            <span>Renovasi</span>
+            <h3>Pilih material sesuai struktur dan kebutuhan proyek.</h3>
+            <p>Untuk renovasi, konsultasikan bobot genteng, rangka atap, dan kebutuhan aksesoris.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="shell trust-grid">
+        <section class="testimonial-panel">
+          <div class="panel-head">
+            <p class="eyebrow">Testimoni</p>
+            <h3>Apa yang biasanya dibantu oleh admin?</h3>
+          </div>
+
+          <div class="testimonial-list">
+            <article>
+              <p>“Saya terbantu karena bisa tanya dulu soal jumlah genteng dan warna yang cocok sebelum datang ke toko.”</p>
+              <strong>Customer Renovasi Rumah</strong>
+              <span>Jakarta Timur</span>
+            </article>
+            <article>
+              <p>“Admin bantu jelaskan pilihan genteng, estimasi kebutuhan, dan aksesoris seperti nok.”</p>
+              <strong>Customer Bangun Baru</strong>
+              <span>Bekasi</span>
+            </article>
+            <article>
+              <p>“Katalognya memudahkan untuk membandingkan tipe genteng sebelum minta penawaran.”</p>
+              <strong>Customer Proyek</strong>
+              <span>Jabodetabek</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="faq-panel">
+          <div class="panel-head">
+            <p class="eyebrow">FAQ</p>
+            <h3>Pertanyaan umum sebelum membeli genteng.</h3>
+          </div>
+
+          <div class="faq-list">
+            <details open>
+              <summary>Apakah estimasi kalkulator sudah final?</summary>
+              <p>Belum. Kalkulator hanya memberikan gambaran awal. Estimasi final tetap perlu dicek berdasarkan bentuk atap, kemiringan, nok, jurai, dan aksesoris.</p>
+            </details>
+            <details>
+              <summary>Apakah bisa konsultasi dulu tanpa datang ke toko?</summary>
+              <p>Bisa. Customer dapat mengirim pilihan produk, luas atap, lokasi proyek, dan catatan melalui WhatsApp admin.</p>
+            </details>
+            <details>
+              <summary>Apakah harga di katalog selalu sama?</summary>
+              <p>Harga genteng dapat berubah mengikuti stok, brand, warna, dan pengiriman. Untuk harga terbaru, hubungi admin.</p>
+            </details>
+            <details>
+              <summary>Apakah bisa dibantu hitung kebutuhan nok dan aksesoris?</summary>
+              <p>Bisa. Sertakan model atap, ukuran bangunan, atau foto/denah agar admin lebih mudah memberi arahan.</p>
+            </details>
+          </div>
+
+          <a class="btn btn-primary faq-wa" id="faqWhatsapp" href="#" target="_blank" rel="noopener">Tanya Admin via WhatsApp</a>
+        </section>
+      </div>
+    </section>
+
+<section class="section contact-section" id="contact">
+      <div class="shell contact-grid contact-grid-detailed">
+        <div class="contact-copy">
+          <p class="eyebrow">Lokasi & Kontak</p>
+          <h2 id="contactTitle">Hubungi PD Sentra Atap untuk konsultasi genteng dan kebutuhan atap Anda.</h2>
+          <p class="muted contact-lead">Tim kami siap membantu Anda memilih jenis genteng, menghitung estimasi kebutuhan, mengecek stok, harga terbaru, serta memberikan arahan awal sebelum pembelian.</p>
+
+          <div class="contact-info-list">
+            <article>
+              <span>WA</span>
+              <div>
+                <h3>WhatsApp Admin</h3>
+                <p id="contactWaText">Nomor WhatsApp dapat diatur dari admin.</p>
+              </div>
+            </article>
+            <article>
+              <span>📍</span>
+              <div>
+                <h3>Alamat Toko</h3>
+                <p id="contactAddressDetail">Alamat toko dapat diatur dari admin.</p>
+              </div>
+            </article>
+            <article>
+              <span>✓</span>
+              <div>
+                <h3>Bantuan Konsultasi</h3>
+                <p>Pilih produk, hitung kebutuhan genteng, lalu kirim hasil estimasi ke admin untuk dicek stok, harga, dan pengiriman.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" id="contactWhatsapp" href="#">Chat WhatsApp</a>
+            <a class="btn btn-soft" id="contactMapLink" href="#" target="_blank" rel="noopener">Buka Lokasi</a>
+          </div>
+        </div>
+
+        <div class="map-card contact-map-card">
+          <iframe id="mapFrame" title="Lokasi PD Sentra Atap" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-fallback-card" id="mapFallbackCard" hidden>
+            <p class="eyebrow">Google Maps</p>
+            <h3>Lokasi toko tersedia di Google Maps.</h3>
+            <p>Gunakan tombol di bawah untuk membuka titik lokasi PD Sentra Atap langsung di aplikasi Google Maps.</p>
+            <a class="btn btn-primary" id="mapFallbackLink" href="#" target="_blank" rel="noopener">Buka Lokasi di Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-grid">
+      <div><strong>PD Sentra Atap</strong><p>Katalog genteng profesional untuk toko bahan bangunan dan spesialis atap.</p></div>
+      <div><a href="#catalog">Katalog</a><a href="#calculator">Kalkulator</a><a href="#inspiration">Inspirasi</a><a href="#contact">Kontak</a></div>
+    </div>
+  </footer>
+
+  <div class="floating-wa"><a id="floatingWhatsapp" href="#">WhatsApp</a></div>
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=final-lead-modal-1780985264"></script>
+
+  <div class="compare-tray" id="compareTray" hidden>
+    <div>
+      <strong id="compareCount">0 produk dipilih</strong>
+      <span>Pilih maksimal 3 genteng untuk dibandingkan.</span>
+    </div>
+    <div class="compare-tray-actions">
+      <button class="btn btn-soft" id="compareClear" type="button">Reset</button>
+      <button class="btn btn-primary" id="compareOpen" type="button">Lihat Perbandingan</button>
+    </div>
+  </div>
+
+  <div class="compare-modal" id="compareModal" aria-hidden="true">
+    <div class="compare-modal-backdrop" id="compareBackdrop"></div>
+    <div class="compare-modal-card" role="dialog" aria-modal="true" aria-label="Perbandingan Genteng">
+      <button class="modal-close compare-close" id="compareClose" type="button">×</button>
+      <div class="compare-modal-head">
+        <p class="eyebrow">Bandingkan Genteng</p>
+        <h2>Pilih genteng yang paling sesuai dengan kebutuhan bangunan.</h2>
+        <p>Gunakan tabel ini sebagai gambaran awal. Untuk rekomendasi final, kirim hasil perbandingan ke WhatsApp admin.</p>
+      </div>
+      <div class="compare-table-wrap" id="compareTableWrap"></div>
+      <div class="compare-modal-actions">
+        <a class="btn btn-primary" id="compareWhatsapp" href="#" target="_blank" rel="noopener">Konsultasi Hasil Perbandingan</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

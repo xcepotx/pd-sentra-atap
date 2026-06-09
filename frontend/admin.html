@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - PD Sentra Atap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=final-lead-modal-1780985264" />
+</head>
+<body class="admin-body">
+  <section class="admin-login-screen" id="adminLoginScreen" aria-label="Login Admin">
+    <div class="admin-login-card">
+      <a class="brand-mark login-brand" href="./index.html">
+        <span class="brand-icon">SA</span>
+        <span><strong>PD Sentra Atap</strong><small>Admin Katalog</small></span>
+      </a>
+      <div>
+        <p class="eyebrow">Login Admin</p>
+        <h1>Masuk untuk mengelola katalog genteng.</h1>
+        <p class="muted">Kelola produk, merk, kalkulator kebutuhan genteng, WhatsApp, alamat, dan map toko.</p>
+      </div>
+      <form class="admin-login-form" id="adminLoginForm">
+        <label>Username
+          <input name="username" autocomplete="username" required placeholder="admin" />
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" required placeholder="Masukkan password" />
+        </label>
+        <p class="login-error" id="adminLoginError" hidden>Username atau password salah.</p>
+        <button class="btn btn-primary" type="submit">Masuk Admin</button>
+      </form>
+      <div class="login-demo-note">
+        <strong>Demo login:</strong> admin / SentraAtap2026
+      </div>
+    </div>
+  </section>
+  <aside class="admin-sidebar">
+    <a class="brand-mark admin-brand" href="./index.html">
+      <span class="brand-icon">SA</span>
+      <span><strong>PD Sentra Atap</strong><small>Admin Demo</small></span>
+    </a>
+    <nav>
+      <a href="#admin-overview-polish">Dashboard</a>
+      <a href="#products">Produk Genteng</a>
+      <a href="#quote-leads">Leads Penawaran</a>
+      <a href="#calculator-setting">Data Kalkulator</a>
+      <a href="#settings">Setting Website</a>
+      <a href="./index.html" target="_blank" rel="noopener">Lihat Website</a>
+      <button class="admin-logout" id="adminLogout" type="button">Logout</button>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+      <section class="admin-section admin-overview-polish" id="admin-overview-polish">
+        <div class="admin-hero-card">
+          <div>
+            <p class="eyebrow">Admin Dashboard</p>
+            <h1>Kelola katalog PD Sentra Atap dari satu tempat.</h1>
+            <p>Monitor produk genteng, lead penawaran, setting kontak, WhatsApp, dan map toko.</p>
+          </div>
+          <div class="admin-hero-actions">
+            <a class="btn btn-primary" href="./index.html" target="_blank" rel="noopener">Lihat Website</a>
+            <a class="btn btn-soft" href="#products">Tambah Produk</a>
+          </div>
+        </div>
+
+        <div class="admin-metric-grid">
+          <article>
+            <span>Total Produk</span>
+            <strong id="dashTotalProducts">0</strong>
+            <small>Semua jenis genteng di katalog.</small>
+          </article>
+          <article>
+            <span>Produk Aktif</span>
+            <strong id="dashActiveProducts">0</strong>
+            <small>Produk yang tampil di website.</small>
+          </article>
+          <article>
+            <span>Lead Penawaran</span>
+            <strong id="dashTotalLeads">0</strong>
+            <small>Permintaan penawaran dari form publik.</small>
+          </article>
+          <article>
+            <span>Lead Baru</span>
+            <strong id="dashNewLeads">0</strong>
+            <small>Belum ditandai dihubungi/deal.</small>
+          </article>
+        </div>
+
+        <div class="admin-dashboard-grid">
+          <section class="admin-panel-card">
+            <div class="admin-panel-head">
+              <div>
+                <p class="eyebrow">Quick Action</p>
+                <h2>Aksi cepat admin</h2>
+              </div>
+            </div>
+            <div class="admin-quick-actions">
+              <a href="#products">Input / Edit Produk</a>
+              <a href="#quote-leads">Lihat Leads Penawaran</a>
+              <a href="#settings">Setting Website</a>
+              <a href="./index.html" target="_blank" rel="noopener">Preview Public Website</a>
+            </div>
+          </section>
+
+          <section class="admin-panel-card">
+            <div class="admin-panel-head">
+              <div>
+                <p class="eyebrow">Setting Toko</p>
+                <h2>Kontak aktif</h2>
+              </div>
+            </div>
+            <div class="admin-setting-summary">
+              <div><span>Nama Toko</span><strong id="dashStoreName">-</strong></div>
+              <div><span>WhatsApp</span><strong id="dashWhatsapp">-</strong></div>
+              <div><span>Alamat</span><strong id="dashAddress">-</strong></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="admin-panel-card admin-latest-leads-card">
+          <div class="admin-panel-head">
+            <div>
+              <p class="eyebrow">Lead Terbaru</p>
+              <h2>Permintaan penawaran terakhir</h2>
+            </div>
+            <a class="btn btn-soft" href="#quote-leads">Lihat Semua</a>
+          </div>
+          <div class="admin-latest-leads" id="dashLatestLeads">
+            <p class="empty-admin-state">Belum ada lead penawaran.</p>
+          </div>
+        </section>
+      </section>
+
+
+    <section class="admin-hero" id="dashboard">
+      <div>
+        <p class="eyebrow">Admin Katalog</p>
+        <h1>Kelola merk, jenis genteng, kontak WhatsApp, dan peta lokasi.</h1>
+        <p class="muted">Prototype ini memakai localStorage untuk demo. Saat masuk development, data dipindah ke database dan admin dibuat login beneran.</p>
+      </div>
+      <div class="admin-stat-grid">
+        <div><strong id="adminBrandCount">0</strong><span>Total Merk</span></div>
+        <div><strong id="adminProductCount">0</strong><span>Total Produk</span></div>
+        <div><strong id="adminActiveCount">0</strong><span>Produk Aktif</span></div>
+      </div>
+    </section>
+
+    <section class="admin-card" id="products">
+      <div class="admin-card-head">
+        <div><h2>Input Jenis Genteng Baru</h2><p>Tambahkan produk berdasarkan merk, kategori, warna, harga, dan detail teknis.</p></div>
+        <button class="btn btn-soft" id="resetDemo">Reset Data Demo</button>
+      </div>
+      <div class="admin-product-help" id="adminProductHelp">
+            <article>
+              <strong>Data utama</strong>
+              <span>Isi merk, nama genteng, kategori, warna, ukuran, dan harga.</span>
+            </article>
+            <article>
+              <strong>Data kalkulator</strong>
+              <span>Masukkan kebutuhan genteng per m² agar produk bisa dihitung di kalkulator.</span>
+            </article>
+            <article>
+              <strong>Gambar produk</strong>
+              <span>Gunakan URL gambar produk/proyek agar katalog terlihat profesional.</span>
+            </article>
+          </div>
+
+          <form class="admin-form" id="productForm">
+        <div class="form-grid">
+          <label>Merk<input name="brand" required placeholder="Contoh: M-Class, Kanmuri, Sakura Roof" /></label>
+          <label>Nama / Jenis Genteng<input name="name" required placeholder="Contoh: Genteng Beton Flat Modern" /></label>
+          <label>Kategori<select name="category"><option>Genteng Beton</option><option>Genteng Keramik</option><option>Genteng Tanah Liat</option><option>Genteng Metal</option><option>Aksesoris Atap</option></select></label>
+          <label>Warna<input name="color" placeholder="Contoh: Natural Red, Charcoal, Brown" /></label>
+          <label>Harga / Label Harga<input name="price" placeholder="Contoh: Hubungi Admin / Rp 8.500 per pcs" /></label>
+          <label>Gambar URL<input name="image" placeholder="Boleh kosong, nanti pakai placeholder" /></label>
+          <label>Ukuran<input name="size" placeholder="Contoh: 33 x 42 cm" /></label>
+          <label>Isi per m²<input name="coverage" placeholder="Contoh: ± 10 pcs/m²" /></label>
+          <label id="calculator-setting">Kebutuhan Genteng per m² <small>angka untuk kalkulator</small><input name="tilesPerM2" type="number" min="0" step="0.01" placeholder="Contoh: 10" /></label>
+        </div>
+        <label>Deskripsi<textarea name="description" rows="4" placeholder="Tuliskan keunggulan, penggunaan, dan catatan produk..."></textarea></label>
+        <label class="switch-line"><input type="checkbox" name="active" checked /> Tampilkan produk di katalog publik</label>
+        <button class="btn btn-primary" type="submit">Simpan Produk</button>
+      </form>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Produk</th><th>Merk</th><th>Kategori</th><th>Kalkulator</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="adminProductRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-card" id="settings">
+      <div class="admin-card-head"><div><h2>Setting Website</h2><p>Atur nama toko, WhatsApp, alamat, dan embed map.</p></div></div>
+      <div class="settings-help-grid" id="settingsHelpPanel">
+            <article>
+              <strong>WhatsApp Admin</strong>
+              <span>Isi nomor dengan format 62, contoh 62812xxxx. Tombol WhatsApp di website akan otomatis memakai nomor ini.</span>
+            </article>
+            <article>
+              <strong>Alamat Toko</strong>
+              <span>Alamat ini ditampilkan di section kontak dan dipakai sebagai fallback untuk menampilkan peta.</span>
+            </article>
+            <article>
+              <strong>Google Maps</strong>
+              <span>Untuk tombol lokasi, link pendek maps.app.goo.gl bisa dipakai. Untuk iframe map, gunakan URL embed dari Google Maps.</span>
+            </article>
+          </div>
+
+          <form class="admin-form" id="settingsForm">
+        <div class="form-grid">
+          <label>Nama Toko<input name="storeName" required /></label>
+          <label>Nomor WhatsApp<input name="whatsapp" required placeholder="62812xxxx" /></label>
+          <label>Headline Kontak<input name="contactHeadline" /></label>
+          <label>Alamat Toko<input name="address" /></label>
+        </div>
+        <label>Google Maps Embed URL<textarea name="mapEmbed" rows="3" placeholder="Paste URL embed dari Google Maps"></textarea></label>
+        <button class="btn btn-primary" type="submit">Simpan Setting</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="./app.js?v=final-lead-modal-1780985264"></script>
+
+  <div class="lead-detail-modal" id="leadDetailModal" aria-hidden="true">
+    <div class="lead-detail-backdrop" id="leadDetailBackdrop"></div>
+    <div class="lead-detail-card" role="dialog" aria-modal="true" aria-label="Detail Lead Penawaran">
+      <button class="modal-close lead-detail-close" id="leadDetailClose" type="button">×</button>
+
+      <div class="lead-detail-head">
+        <p class="eyebrow">Detail Lead Penawaran</p>
+        <h2 id="leadDetailTitle">Detail customer</h2>
+        <p id="leadDetailSubtitle">Lihat kebutuhan customer dan update status follow-up.</p>
+      </div>
+
+      <div class="lead-detail-status-row">
+        <span class="lead-detail-badge" id="leadDetailStatusBadge">Baru</span>
+        <a class="btn btn-primary" id="leadDetailWhatsapp" href="#" target="_blank" rel="noopener">Chat WhatsApp</a>
+      </div>
+
+      <div class="lead-detail-grid" id="leadDetailGrid"></div>
+
+      <div class="lead-detail-message">
+        <h3>Pesan / Catatan Customer</h3>
+        <div id="leadDetailMessage"></div>
+      </div>
+
+      <div class="lead-detail-followup">
+        <label>Status Follow-up
+          <select id="leadDetailStatus">
+            <option value="Baru">Baru / Belum Follow Up</option>
+            <option value="Dihubungi">Dihubungi / Sudah Follow Up</option>
+            <option value="Deal">Deal</option>
+            <option value="Batal">Batal</option>
+          </select>
+        </label>
+
+        <label>Catatan Follow-up Admin
+          <textarea id="leadDetailNotes" rows="4" placeholder="Contoh: sudah dihubungi via WA, customer minta dikirim pilihan warna dan estimasi ongkir."></textarea>
+        </label>
+
+        <div class="lead-detail-actions">
+          <button class="btn btn-soft" id="leadMarkNotFollowed" type="button">Tandai Belum Follow Up</button>
+          <button class="btn btn-dark" id="leadMarkFollowed" type="button">Tandai Sudah Follow Up</button>
+          <button class="btn btn-primary" id="leadDetailSave" type="button">Simpan Update</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
